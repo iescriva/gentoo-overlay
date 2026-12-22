@@ -1,0 +1,19 @@
+# Test coverage
+
+`release.sh` was tested on scratch copies of both repos with local bare remotes, and the tag tarball pre-seeded in a temporary `DISTDIR`.
+
+| Date | Scenario | Values tried | Result |
+|---|---|---|---|
+| 2026-10-12 | Refuses dirty repo | untracked file in code repo | OK, exit 1 |
+| 2026-10-12 | Bad arguments | unknown package; no args | OK, exit 1 with message |
+| 2026-10-12 | First release seeds from `templates/` | no dated ebuild | OK → `2026.10.12` |
+| 2026-10-12 | Same-day increments | 4 releases in a row | `2026.10.12`, `.1`, `.2`, `.3` |
+| 2026-10-12 | `--no-push` | twice | Tag + ebuild only, overlay untouched |
+| 2026-10-12 | `--keep 2` pruning and Manifest | after 4 releases | Only `.2` and `.3` remain; Manifest without stale DIST (fixed: sort and order bugs) |
+| 2026-10-12 | Push without upstream configured | fresh remote | OK (`push origin HEAD`, fixed) |
+| 2026-10-12 | Version ordering (`sort -V`) | `2026.9.30`, `2026.9.30.1`, `2026.10.1`, `2026.10.12`, `2026.10.12.1` | Correct order |
+
+## Not tested yet
+
+- Against the real GitHub remotes (manifest downloading the tarball).
+- `emaint sync` + `emerge` from the published overlay on a second machine.
