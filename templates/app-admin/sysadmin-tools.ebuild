@@ -11,14 +11,33 @@ LICENSE="GPL-3+"
 SLOT="0"
 KEYWORDS="amd64"
 
+# po/<lang>.po for each L10N value
+MY_L10N=( es )
+IUSE="+nls ${MY_L10N[*]/#/l10n_}"
+
 RDEPEND="
 	app-shells/bash
 	sys-kernel/dracut
+	nls? ( sys-devel/gettext )
 "
+BDEPEND="nls? ( sys-devel/gettext )"
 
-src_compile() { :; }
+src_prepare() {
+	default
+	# keep only the translations of the enabled L10N flags (none without nls)
+	local l
+	for l in "${MY_L10N[@]}"; do
+		if ! use nls || ! use "l10n_${l}"; then
+			rm "po/${l}.po" || die
+		fi
+	done
+}
+
+src_compile() {
+	emake LINGUAS=
+}
 
 src_install() {
-	emake DESTDIR="${D}" PREFIX="${EPREFIX}/usr" GENTOO=1 install
+	emake DESTDIR="${D}" PREFIX="${EPREFIX}/usr" GENTOO=1 LINGUAS= install
 	einstalldocs
 }
