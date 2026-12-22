@@ -7,7 +7,7 @@ DESCRIPTION="Personal sysadmin shell utilities (kernel build, boot, etc.)"
 HOMEPAGE="https://github.com/iescriva/sysadmin-tools"
 SRC_URI="https://github.com/iescriva/sysadmin-tools/archive/refs/tags/v${PV}.tar.gz -> ${P}.tar.gz"
 
-LICENSE="GPL-3"
+LICENSE="GPL-3+"
 SLOT="0"
 KEYWORDS="amd64"
 

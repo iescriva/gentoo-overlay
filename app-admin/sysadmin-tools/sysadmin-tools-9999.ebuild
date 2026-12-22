@@ -9,7 +9,7 @@ DESCRIPTION="Personal sysadmin shell utilities (kernel build, boot, etc.)"
 HOMEPAGE="https://github.com/iescriva/sysadmin-tools"
 EGIT_REPO_URI="https://github.com/iescriva/sysadmin-tools.git"
 
-LICENSE="GPL-3"
+LICENSE="GPL-3+"
 SLOT="0"
 
 RDEPEND="
