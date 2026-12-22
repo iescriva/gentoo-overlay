@@ -39,5 +39,7 @@ src_compile() {
 
 src_install() {
 	emake DESTDIR="${D}" PREFIX="${EPREFIX}/usr" GENTOO=1 LINGUAS= install
+	# local settings go here; Portage drops empty dirs otherwise
+	keepdir /etc/sysadmin-tools.conf.d
 	einstalldocs
 }
