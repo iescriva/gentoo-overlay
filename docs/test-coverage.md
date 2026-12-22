@@ -14,6 +14,7 @@
 | 2026-10-12 | Version ordering (`sort -V`) | `2026.9.30`, `2026.9.30.1`, `2026.10.1`, `2026.10.12`, `2026.10.12.1` | Correct order |
 
 | 2026-12-22 | `app-misc/llm-sessions` USE flags (`ebuild … install` as a user) | `L10N=es`; `L10N="es ko zh-CN"`; `L10N=es USE=-nls`; `L10N=` | installs es; es ko zh_CN; none; none |
+| 2026-12-23 | `app-admin/sysadmin-tools-9999` USE flags (`ebuild … install` as a user, local repo override, `EGIT3_STORE_DIR` in a temp dir) | `L10N=es`; `L10N=es USE=-nls` | 5 scripts + es.mo; 5 scripts, no .mo |
 
 ## Not tested yet
 
