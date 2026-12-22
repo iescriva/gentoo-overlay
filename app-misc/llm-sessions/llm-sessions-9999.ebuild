@@ -11,25 +11,51 @@ EGIT_REPO_URI="https://github.com/iescriva/llm-sessions.git"
 
 LICENSE="GPL-3+"
 SLOT="0"
+# po/<lang>.po for each L10N value (zh-CN is po/zh_CN.po)
+MY_L10N=( es et hi ja ko pt ru si ta zh-CN )
+IUSE="+nls static ${MY_L10N[*]/#/l10n_}"
 
+LIB_DEPEND="
+	dev-db/sqlite:3[static-libs(+)]
+	dev-libs/jansson:=[static-libs(+)]
+	sys-libs/ncurses:=[static-libs(+)]
+"
+RDEPEND="
+	!static? ( ${LIB_DEPEND//\[static-libs(+)]} )
+	nls? ( virtual/libintl )
+"
 DEPEND="
-	dev-db/sqlite:3
-	dev-libs/jansson:=
-	sys-libs/ncurses:=
-	virtual/libintl
+	${RDEPEND}
+	static? ( ${LIB_DEPEND} )
 "
-RDEPEND="${DEPEND}"
 BDEPEND="
-	sys-devel/gettext
 	virtual/pkgconfig
+	nls? ( sys-devel/gettext )
 "
+
+src_prepare() {
+	default
+	# keep only the translations of the enabled L10N flags (none without nls)
+	local l
+	for l in "${MY_L10N[@]}"; do
+		if ! use nls || ! use "l10n_${l}"; then
+			rm "po/${l/-/_}.po" || die
+		fi
+	done
+}
 
 src_compile() {
 	tc-export CC PKG_CONFIG
-	emake PREFIX="${EPREFIX}/usr" VERSION="${PV}-${EGIT_VERSION:0:7}"
+	# LINGUAS= : the Makefile would otherwise filter again by Portage's LINGUAS
+	local args=( PREFIX="${EPREFIX}/usr" VERSION="${PV}-${EGIT_VERSION:0:7}" LINGUAS= )
+	if use static; then
+		# glibc static: the binary still reads locale data and terminfo from the system
+		args+=( LDFLAGS="${LDFLAGS} -static" PKG_CONFIG="${PKG_CONFIG} --static" CPPFLAGS="${CPPFLAGS} -DSTATIC_BUILD" )
+	fi
+	emake "${args[@]}"
 }
 
 src_install() {
-	emake DESTDIR="${D}" PREFIX="${EPREFIX}/usr" install
+	emake DESTDIR="${D}" PREFIX="${EPREFIX}/usr" LINGUAS= install
 	einstalldocs
 }
