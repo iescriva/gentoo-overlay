@@ -19,7 +19,7 @@
 
 ## Not tested yet
 
-- `app-misc/llm-sessions` with `USE=static` (needs ncurses, sqlite and jansson with `static-libs`).
+
 
 - Against the real GitHub remotes (manifest downloading the tarball).
 - `emaint sync` + `emerge` from the published overlay on a second machine.

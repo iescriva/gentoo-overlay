@@ -13,21 +13,15 @@ LICENSE="GPL-3+"
 SLOT="0"
 # po/<lang>.po for each L10N value (zh-CN is po/zh_CN.po)
 MY_L10N=( es et hi ja ko pt ru si ta zh-CN )
-IUSE="+nls static ${MY_L10N[*]/#/l10n_}"
+IUSE="+nls ${MY_L10N[*]/#/l10n_}"
 
-LIB_DEPEND="
-	dev-db/sqlite:3[static-libs(+)]
-	dev-libs/jansson:=[static-libs(+)]
-	sys-libs/ncurses:=[static-libs(+)]
-"
 RDEPEND="
-	!static? ( ${LIB_DEPEND//\[static-libs(+)]} )
+	dev-db/sqlite:3
+	dev-libs/jansson:=
+	sys-libs/ncurses:=
 	nls? ( virtual/libintl )
 "
-DEPEND="
-	${RDEPEND}
-	static? ( ${LIB_DEPEND} )
-"
+DEPEND="${RDEPEND}"
 BDEPEND="
 	virtual/pkgconfig
 	nls? ( sys-devel/gettext )
@@ -48,10 +42,6 @@ src_compile() {
 	tc-export CC PKG_CONFIG
 	# LINGUAS= : the Makefile would otherwise filter again by Portage's LINGUAS
 	local args=( PREFIX="${EPREFIX}/usr" VERSION="${PV}-${EGIT_VERSION:0:7}" LINGUAS= )
-	if use static; then
-		# glibc static: the binary still reads locale data and terminfo from the system
-		args+=( LDFLAGS="${LDFLAGS} -static" PKG_CONFIG="${PKG_CONFIG} --static" CPPFLAGS="${CPPFLAGS} -DSTATIC_BUILD" )
-	fi
 	emake "${args[@]}"
 }
 
