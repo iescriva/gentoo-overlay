@@ -1,0 +1,15 @@
+BDEPEND=virtual/pkgconfig nls? ( sys-devel/gettext )
+DEFINED_PHASES=compile install prepare
+DEPEND=!static? ( dev-db/sqlite:3 dev-libs/jansson:= sys-libs/ncurses:= ) nls? ( virtual/libintl ) static? ( dev-db/sqlite:3[static-libs(+)] dev-libs/jansson:=[static-libs(+)] sys-libs/ncurses:=[static-libs(+)] )
+DESCRIPTION=List, resume and delete the sessions of LLM command-line clients
+EAPI=8
+HOMEPAGE=https://github.com/iescriva/llm-sessions
+INHERIT=toolchain-funcs
+IUSE=+nls static l10n_es l10n_et l10n_hi l10n_ja l10n_ko l10n_pt l10n_ru l10n_si l10n_ta l10n_zh-CN
+KEYWORDS=amd64
+LICENSE=GPL-3+
+RDEPEND=!static? ( dev-db/sqlite:3 dev-libs/jansson:= sys-libs/ncurses:= ) nls? ( virtual/libintl )
+SLOT=0
+SRC_URI=https://github.com/iescriva/llm-sessions/archive/refs/tags/v2026.12.22.tar.gz -> llm-sessions-2026.12.22.tar.gz
+_eclasses_=toolchain-funcs	58a918e3a42d0156f010dcfd43725be5
+_md5_=60f5964d6c74d03ab71cae845325b397

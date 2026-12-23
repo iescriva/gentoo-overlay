@@ -1,0 +1,13 @@
+BDEPEND=nls? ( sys-devel/gettext ) >=dev-vcs/git-1.8.2.1[curl]
+DEFINED_PHASES=compile install prepare unpack
+DESCRIPTION=Personal sysadmin shell utilities (kernel build, boot, etc.)
+EAPI=8
+HOMEPAGE=https://github.com/iescriva/sysadmin-tools
+INHERIT=git-r3
+IUSE=+nls l10n_es
+LICENSE=GPL-3+
+PROPERTIES=live
+RDEPEND=app-shells/bash sys-kernel/dracut nls? ( sys-devel/gettext )
+SLOT=0
+_eclasses_=git-r3	989af4eb6ad3debdfcccb7cdedf6fd39
+_md5_=25dcee3c79cbc0e68b8ea84cc6ee2f1f

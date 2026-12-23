@@ -13,7 +13,7 @@ It will:
 3. Create and push the annotated tag `v<version>` in the code repo.
 4. Copy the newest dated ebuild (or `templates/<cat>/<pkg>.ebuild` on the first release) to the new version.
 5. Run `ebuild … manifest`, which downloads the tag tarball (requires write access to `DISTDIR`, e.g. the `portage` group).
-6. Remove dated ebuilds beyond the last `--keep N` (default 2), commit and push the overlay.
+6. Remove dated ebuilds beyond the last `--keep N` (default 1: pkgcheck flags older versions with the same keywords as RedundantVersion), commit and push the overlay.
 
 `--no-push` only tags locally and copies the ebuild, then prints the remaining commands.
 

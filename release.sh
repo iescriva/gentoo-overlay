@@ -8,7 +8,7 @@ usage() { echo "Usage: $0 <category/package> <code-repo-dir> [--no-push] [--keep
 
 [ $# -ge 2 ] || usage
 CATPKG="$1"; CODE_DIR="$2"; shift 2
-PUSH=1; KEEP=2
+PUSH=1; KEEP=1
 while [ $# -gt 0 ]; do
   case "$1" in
     --no-push) PUSH=0 ;;

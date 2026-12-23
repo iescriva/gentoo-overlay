@@ -1,0 +1,12 @@
+BDEPEND=nls? ( sys-devel/gettext )
+DEFINED_PHASES=compile install prepare
+DESCRIPTION=Personal sysadmin shell utilities (kernel build, boot, etc.)
+EAPI=8
+HOMEPAGE=https://github.com/iescriva/sysadmin-tools
+IUSE=+nls l10n_es
+KEYWORDS=amd64
+LICENSE=GPL-3+
+RDEPEND=app-shells/bash sys-kernel/dracut nls? ( sys-devel/gettext )
+SLOT=0
+SRC_URI=https://github.com/iescriva/sysadmin-tools/archive/refs/tags/v2026.12.23.1.tar.gz -> sysadmin-tools-2026.12.23.1.tar.gz
+_md5_=b4f68213d9a3d2f9d129a78272a3e069
