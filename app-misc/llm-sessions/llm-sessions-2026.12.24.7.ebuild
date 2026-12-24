@@ -14,13 +14,18 @@ SLOT="0"
 KEYWORDS="amd64"
 # po/<lang>.po for each L10N value (zh-CN is po/zh_CN.po)
 MY_L10N=( es et hi ja ko pt ru si ta zh-CN )
-IUSE="+nls ${MY_L10N[*]/#/l10n_}"
+# one flag per client, src/tools/<flag>.c
+MY_TOOLS=( agy claude codex copilot gemini opencode )
+IUSE="+nls ${MY_TOOLS[*]/#/+} ${MY_L10N[*]/#/l10n_}"
+REQUIRED_USE="|| ( ${MY_TOOLS[*]} )"
 
 RDEPEND="
-	dev-db/sqlite:3
 	dev-libs/jansson:=
 	sys-libs/ncurses:=
+	agy? ( dev-db/sqlite:3 )
+	copilot? ( dev-db/sqlite:3 )
 	nls? ( virtual/libintl )
+	opencode? ( dev-db/sqlite:3 )
 "
 DEPEND="${RDEPEND}"
 BDEPEND="
@@ -29,6 +34,11 @@ BDEPEND="
 "
 
 src_prepare() {
+	# removed rather than chosen, so that a client added by a user patch is built too
+	local t
+	for t in "${MY_TOOLS[@]}"; do
+		use "${t}" || rm "src/tools/${t}.c" || die
+	done
 	default
 	# keep only the translations of the enabled L10N flags (none without nls)
 	local l
