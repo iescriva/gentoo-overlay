@@ -6,12 +6,12 @@
 		<name>Iván Vicente Escrivá Aparisi</name>
 	</maintainer>
 	<use>
-		<flag name="agy">Support the sessions of Antigravity (agy)</flag>
-		<flag name="claude">Support the sessions of Claude Code</flag>
-		<flag name="codex">Support the sessions of Codex</flag>
-		<flag name="copilot">Support the sessions of GitHub Copilot CLI</flag>
-		<flag name="gemini">Support the sessions of Gemini CLI</flag>
-		<flag name="opencode">Support the sessions of opencode</flag>
+		<flag name="tool-agy">Support the sessions of Antigravity (agy)</flag>
+		<flag name="tool-claude">Support the sessions of Claude Code</flag>
+		<flag name="tool-codex">Support the sessions of Codex</flag>
+		<flag name="tool-copilot">Support the sessions of GitHub Copilot CLI</flag>
+		<flag name="tool-gemini">Support the sessions of Gemini CLI</flag>
+		<flag name="tool-opencode">Support the sessions of opencode</flag>
 	</use>
 	<upstream>
 		<remote-id type="github">iescriva/llm-sessions</remote-id>
