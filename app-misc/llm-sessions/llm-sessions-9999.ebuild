@@ -56,6 +56,7 @@ src_compile() {
 }
 
 src_install() {
-	emake DESTDIR="${D}" PREFIX="${EPREFIX}/usr" LINGUAS= install
+	# the same VERSION, or it is compiled again
+	emake DESTDIR="${D}" PREFIX="${EPREFIX}/usr" VERSION="${PV}-${EGIT_VERSION:0:7}" LINGUAS= install
 	einstalldocs
 }

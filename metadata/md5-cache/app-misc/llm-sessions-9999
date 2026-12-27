@@ -12,4 +12,4 @@ RDEPEND=dev-libs/jansson:= sys-libs/ncurses:= nls? ( virtual/libintl ) tool-agy?
 REQUIRED_USE=|| ( tool-agy tool-claude tool-codex tool-copilot tool-gemini tool-opencode )
 SLOT=0
 _eclasses_=git-r3	989af4eb6ad3debdfcccb7cdedf6fd39	toolchain-funcs	58a918e3a42d0156f010dcfd43725be5
-_md5_=b8b4e7606f5dcba72272601accfc73db
+_md5_=0570cb0585fb8a209d40d6fe6fc01a14
