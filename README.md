@@ -6,7 +6,7 @@ Personal Gentoo overlay.
 |---|---|
 | `app-admin/sysadmin-tools` | Personal sysadmin shell utilities ([repo](https://github.com/iescriva/sysadmin-tools)) |
 | `app-misc/llm-sessions` | List, resume and delete the sessions of LLM command-line clients ([repo](https://github.com/iescriva/llm-sessions)) |
-| `games-util/steam-local` | Run Steam with a private `/tmp`, so several users can play at once. Settings in `/etc/steam-local.conf` |
+| `games-util/steam-local` | Run several Steam clients, one per user, in the same X11 or Wayland session. Each gets its own `/tmp` and IPC port. Settings in `/etc/steam-local.conf` |
 
 ## Add the overlay
 

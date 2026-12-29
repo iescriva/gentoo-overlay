@@ -3,7 +3,7 @@
 
 EAPI=8
 
-DESCRIPTION="Run Steam with a private /tmp, so several users can play at once"
+DESCRIPTION="Run several Steam clients, one per user, in the same X11 or Wayland session"
 HOMEPAGE="https://github.com/iescriva/gentoo-overlay"
 S="${WORKDIR}"
 
