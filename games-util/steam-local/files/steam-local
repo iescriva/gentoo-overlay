@@ -37,4 +37,20 @@ fi
 
 args=( --dev-bind / / --perms 1777 --tmpfs /tmp )
 [ ! -d /tmp/.X11-unix ] || args+=( --bind /tmp/.X11-unix /tmp/.X11-unix )
-exec bwrap "${args[@]}" steam "$@"
+
+# After su, these still point to the other user's session
+if [ ! -O "${XDG_RUNTIME_DIR:-/}" ]; then
+	args+=( --perms 0700 --dir /tmp/runtime --setenv XDG_RUNTIME_DIR /tmp/runtime --unsetenv WAYLAND_DISPLAY )
+fi
+bus=${DBUS_SESSION_BUS_ADDRESS:-}
+bus=${bus#unix:path=}
+bus=${bus%%,*}
+run=()
+if [ -S "$bus" ] && [ -O "$bus" ]; then
+	args+=( --bind "$bus" "$bus" )
+else
+	args+=( --unsetenv DBUS_SESSION_BUS_ADDRESS )
+	run=( dbus-run-session -- )
+fi
+
+exec bwrap "${args[@]}" "${run[@]}" steam "$@"
