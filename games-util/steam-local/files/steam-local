@@ -20,14 +20,12 @@ if [ -n "$CONTAINER_HOST" ] && ping -c1 -W1 "$CONTAINER_HOST" >/dev/null 2>&1; t
 	exit 1
 fi
 
-# su drops the Wayland variables, so ask the X server too
-is_wayland() {
-	[ -n "${WAYLAND_DISPLAY:-}" ] || [ "${XDG_SESSION_TYPE:-}" = wayland ] ||
-		xdpyinfo -queryExtensions 2>/dev/null | grep -w XWAYLAND >/dev/null
-}
+# After su, the session (Wayland, PipeWire, D-Bus) belongs to another user
+own_session() { [ -O "${XDG_RUNTIME_DIR:-/}" ]; }
+is_wayland() { [ -n "${WAYLAND_DISPLAY:-}" ] || [ "${XDG_SESSION_TYPE:-}" = wayland ]; }
 
 case "$PIPEWIRE" in
-	auto) ! is_wayland || PIPEWIRE=yes ;;
+	auto) if own_session && is_wayland; then PIPEWIRE=yes; fi ;;
 	yes|no) ;;
 	*) echo "$conf: PIPEWIRE must be auto, yes or no." >&2; exit 1 ;;
 esac
@@ -38,8 +36,7 @@ fi
 args=( --dev-bind / / --perms 1777 --tmpfs /tmp )
 [ ! -d /tmp/.X11-unix ] || args+=( --bind /tmp/.X11-unix /tmp/.X11-unix )
 
-# After su, these still point to the other user's session
-if [ ! -O "${XDG_RUNTIME_DIR:-/}" ]; then
+if ! own_session; then
 	args+=( --perms 0700 --dir /tmp/runtime --setenv XDG_RUNTIME_DIR /tmp/runtime --unsetenv WAYLAND_DISPLAY )
 fi
 bus=${DBUS_SESSION_BUS_ADDRESS:-}

@@ -18,7 +18,6 @@ RDEPEND="
 	sys-apps/bubblewrap
 	sys-apps/dbus
 	sys-process/procps
-	x11-apps/xdpyinfo
 "
 
 src_install() {

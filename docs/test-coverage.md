@@ -19,6 +19,7 @@
 | 2026-12-29 | `games-util/steam-local-2026.12.29`: `ebuild … install` as a user, then the installed script with a fake `steam` | Steam already running (real process); no conf; example conf; `CONTAINER_HOST=192.0.2.100` answering and not answering ping; with `-pipewire` and no args | refuses; starts; starts; refuses / starts. Private `/tmp` with only `.X11-unix`. Real Steam not tested |
 | 2026-12-29 | `games-util/steam-local-2026.12.29.1`: `PIPEWIRE`, with a fake `steam` | `auto` with Wayland variables, with only `DISPLAY` (Xwayland), with neither, and with `-pipewire` already given; `no`; `yes` without Wayland; `no` for one user; example conf; `si` | adds it; adds it; no; not repeated; no; adds it; no; adds it; error |
 | 2026-12-29 | `games-util/steam-local-2026.12.29.2`: session bus and `XDG_RUNTIME_DIR`, with Steam's real `steam-runtime-launcher-service` | both from another user (as after `su`: `/root`, bus socket owned by `sddm`); both unset; own session | private ones in `/tmp`, service connects; private ones; own ones kept. `.1` fails the first case ("Can't find session bus") |
+| 2026-12-29 | `games-util/steam-local-2026.12.29.3`: `PIPEWIRE`, with a fake `steam` | `auto`: own Wayland session, only `WAYLAND_DISPLAY`, own X11 session, `XDG_RUNTIME_DIR=/root`, no session variables; `yes` with `/root`; `no` in own session | `-pipewire` added only in the own Wayland session or with `yes` |
 
 ## Not tested yet
 
