@@ -20,6 +20,8 @@
 | 2026-12-29 | `games-util/steam-local-2026.12.29.1`: `PIPEWIRE`, with a fake `steam` | `auto` with Wayland variables, with only `DISPLAY` (Xwayland), with neither, and with `-pipewire` already given; `no`; `yes` without Wayland; `no` for one user; example conf; `si` | adds it; adds it; no; not repeated; no; adds it; no; adds it; error |
 | 2026-12-29 | `games-util/steam-local-2026.12.29.2`: session bus and `XDG_RUNTIME_DIR`, with Steam's real `steam-runtime-launcher-service` | both from another user (as after `su`: `/root`, bus socket owned by `sddm`); both unset; own session | private ones in `/tmp`, service connects; private ones; own ones kept. `.1` fails the first case ("Can't find session bus") |
 | 2026-12-29 | `games-util/steam-local-2026.12.29.3`: `PIPEWIRE`, with a fake `steam` | `auto`: own Wayland session, only `WAYLAND_DISPLAY`, own X11 session, `XDG_RUNTIME_DIR=/root`, no session variables; `yes` with `/root`; `no` in own session | `-pipewire` added only in the own Wayland session or with `yes` |
+| 2026-12-29 | `games-util/steam-local-2026.12.29.4`: IPC port, with real Steam (`steamrt64` client) and a Proton 8.0 game, while another user's Steam runs | no override; `-master_ipc_name_override` alone; with the variable exported too | the game reaches the other Steam in the first two, only its own in the last |
+| 2026-12-29 | `games-util/steam-local-2026.12.29.4`: arguments and shutdown, with a fake `steam` | own session and `XDG_RUNTIME_DIR=/root`; Ctrl+C, closed terminal, `TERM` and `KILL` in both | port 21000 for UID 1000 in the option and the variable; no process left behind |
 
 ## Not tested yet
 
