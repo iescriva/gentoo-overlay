@@ -16,6 +16,7 @@
 | 2026-12-22 | `app-misc/llm-sessions` USE flags (`ebuild … install` as a user) | `L10N=es`; `L10N="es ko zh-CN"`; `L10N=es USE=-nls`; `L10N=` | installs es; es ko zh_CN; none; none |
 | 2026-12-23 | `app-admin/sysadmin-tools-9999` USE flags (`ebuild … install` as a user, local repo override, `EGIT3_STORE_DIR` in a temp dir) | `L10N=es`; `L10N=es USE=-nls` | 5 scripts + es.mo; 5 scripts, no .mo |
 | 2026-12-23 | `pkgcheck scan` on the whole overlay | after dropping `sysadmin-tools-2026.12.23` and adding `metadata/pkgcheck.conf` | no results |
+| 2026-12-29 | `games-util/steam-local-2026.12.29`: `ebuild … install` as a user, then the installed script with a fake `steam` | Steam already running (real process); no conf; example conf; `CONTAINER_HOST=192.0.2.100` answering and not answering ping; with `-pipewire` and no args | refuses; starts; starts; refuses / starts. Private `/tmp` with only `.X11-unix`. Real Steam not tested |
 
 ## Not tested yet
 

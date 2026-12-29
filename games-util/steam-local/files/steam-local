@@ -1,0 +1,24 @@
+#!/bin/bash
+# Runs Steam with a private /tmp, one instance per user
+set -euo pipefail
+
+CONTAINER_HOST=
+conf=${STEAM_LOCAL_CONF:-/etc/steam-local.conf}
+# shellcheck source=/dev/null
+[ ! -r "$conf" ] || . "$conf"
+
+# Containers share UIDs with the host, so their Steam is seen too
+if pgrep -u "$UID" -x steam >/dev/null; then
+	echo "Steam is already running for $(id -un), here or in a container." >&2
+	exit 1
+fi
+
+# A container that is still booting has no Steam process yet
+if [ -n "$CONTAINER_HOST" ] && ping -c1 -W1 "$CONTAINER_HOST" >/dev/null 2>&1; then
+	echo "The Steam container of $(id -un) ($CONTAINER_HOST) is running, stop it first." >&2
+	exit 1
+fi
+
+args=( --dev-bind / / --perms 1777 --tmpfs /tmp )
+[ ! -d /tmp/.X11-unix ] || args+=( --bind /tmp/.X11-unix /tmp/.X11-unix )
+exec bwrap "${args[@]}" steam "$@"
