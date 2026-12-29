@@ -17,6 +17,7 @@ RDEPEND="
 	net-misc/iputils
 	sys-apps/bubblewrap
 	sys-process/procps
+	x11-apps/xdpyinfo
 "
 
 src_install() {

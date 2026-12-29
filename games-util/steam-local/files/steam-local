@@ -3,6 +3,7 @@
 set -euo pipefail
 
 CONTAINER_HOST=
+PIPEWIRE=auto
 conf=${STEAM_LOCAL_CONF:-/etc/steam-local.conf}
 # shellcheck source=/dev/null
 [ ! -r "$conf" ] || . "$conf"
@@ -17,6 +18,21 @@ fi
 if [ -n "$CONTAINER_HOST" ] && ping -c1 -W1 "$CONTAINER_HOST" >/dev/null 2>&1; then
 	echo "The Steam container of $(id -un) ($CONTAINER_HOST) is running, stop it first." >&2
 	exit 1
+fi
+
+# su drops the Wayland variables, so ask the X server too
+is_wayland() {
+	[ -n "${WAYLAND_DISPLAY:-}" ] || [ "${XDG_SESSION_TYPE:-}" = wayland ] ||
+		xdpyinfo -queryExtensions 2>/dev/null | grep -w XWAYLAND >/dev/null
+}
+
+case "$PIPEWIRE" in
+	auto) ! is_wayland || PIPEWIRE=yes ;;
+	yes|no) ;;
+	*) echo "$conf: PIPEWIRE must be auto, yes or no." >&2; exit 1 ;;
+esac
+if [ "$PIPEWIRE" = yes ] && [[ " $* " != *" -pipewire "* ]]; then
+	set -- -pipewire "$@"
 fi
 
 args=( --dev-bind / / --perms 1777 --tmpfs /tmp )
